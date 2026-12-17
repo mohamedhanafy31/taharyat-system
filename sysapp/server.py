@@ -1151,7 +1151,7 @@ class TahriyatHandler(BaseHTTPRequestHandler):
                 day_rows.append("<tr><td><strong>%d/%d/%d</strong></td>%s</tr>" % (d, month, year, cells))
 
             overwrite_checkbox = (
-                '<label style="display:flex;align-items:center;gap:6px;margin-bottom:10px;font-weight:bold;color:#991b1b;">'
+                '<label style="display:flex;align-items:center;gap:6px;margin-bottom:10px;font-weight:bold;" class="danger-text">'
                 '<input type="checkbox" name="confirm_overwrite" value="1" required> '
                 'أؤكد استبدال الملف الحالي مع أرشفته في _archive</label>'
                 if exists

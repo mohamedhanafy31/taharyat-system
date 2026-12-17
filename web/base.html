@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{TITLE}} - سيستم التحريات</title>
   <link rel="stylesheet" href="/static/style.css">
+  <script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+  </script>
 </head>
 <body>
   <div class="shell">
@@ -25,7 +35,27 @@
         <a href="/batches/import" class="nav-link {{NAV_BATCHES_IMPORT}}">استيراد دفعة</a>
         <a href="/batches" class="nav-link {{NAV_BATCHES}}">تصفح الدفعات</a>
       </nav>
-      <div class="side-foot">نظام محلي — بدون إنترنت</div>
+      <div class="side-foot">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="تبديل الوضع الليلي">
+          <span id="theme-label">الوضع الليلي</span>
+        </button>
+        <div class="side-note">نظام محلي — بدون إنترنت</div>
+      </div>
+      <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        var lbl = document.getElementById('theme-label');
+        function cur() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+        function paint() { lbl.textContent = cur() === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'; }
+        btn.addEventListener('click', function () {
+          var n = cur() === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', n);
+          try { localStorage.setItem('theme', n); } catch (e) {}
+          paint();
+        });
+        paint();
+      })();
+      </script>
     </aside>
     <main class="main">
       <div class="container">
