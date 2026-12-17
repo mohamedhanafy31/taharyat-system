@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Parse and persist historical monthly password files."""
 
+import hashlib
 import json
 import os
 import re
@@ -84,13 +85,8 @@ def parse_monthly_docx(path: Path, num_sites: int = 9) -> List[Dict]:
     return entries
 
 
-def scan_password_history(config: AppConfig) -> List[Dict]:
-    """Scan all historical monthly password .docx files under passwords_root."""
-    root = config.passwords_root
-    if not root.exists():
-        logger.warning("Passwords root does not exist: %s", root)
-        return []
-
+def _list_candidate_files(root: Path) -> List[Path]:
+    """Monthly password .docx files that take part in the history (stable order)."""
     candidate_files: List[Path] = []
     for dirpath, dirnames, filenames in os.walk(str(root)):
         # Ignore New Folder, _archive, hidden/temp folders
@@ -103,6 +99,34 @@ def scan_password_history(config: AppConfig) -> List[Dict]:
             if fn.startswith("~$") or fn == "يومية كلمة سر.docx":
                 continue
             candidate_files.append(Path(dirpath) / fn)
+    return candidate_files
+
+
+def compute_files_fingerprint(config: AppConfig) -> str:
+    """Cheap fingerprint (relative path + size + mtime) of the files the history is built from."""
+    root = config.passwords_root
+    if not root.exists():
+        return "none"
+    h = hashlib.sha1()
+    for fpath in _list_candidate_files(root):
+        try:
+            st = fpath.stat()
+        except OSError:
+            continue
+        rel = str(fpath.relative_to(root)).replace("\\", "/")
+        h.update(("%s|%d|%d\n" % (rel, st.st_size, int(st.st_mtime))).encode("utf-8"))
+    h.update(("sites=%d" % len(config.sites)).encode("utf-8"))
+    return h.hexdigest()
+
+
+def scan_password_history(config: AppConfig) -> List[Dict]:
+    """Scan all historical monthly password .docx files under passwords_root."""
+    root = config.passwords_root
+    if not root.exists():
+        logger.warning("Passwords root does not exist: %s", root)
+        return []
+
+    candidate_files = _list_candidate_files(root)
 
     # Group parsed results by primary (year, month) to resolve duplicates (e.g. معدلة)
     by_ym: Dict[Tuple[int, int], List[Tuple[Path, List[Dict]]]] = {}
@@ -151,6 +175,7 @@ def save_history(config: AppConfig, entries: List[Dict]) -> None:
         "version": 1,
         "updated_at": datetime.now().isoformat(timespec="seconds"),
         "count": len(entries),
+        "fingerprint": compute_files_fingerprint(config),
         "entries": entries,
     }
     tmp_path = config.passwords_history_file.with_suffix(".json.tmp")
@@ -169,7 +194,9 @@ def load_or_scan_history(config: AppConfig) -> List[Dict]:
                 data = json.load(f)
             entries = data.get("entries", [])
             if isinstance(entries, list):
-                return entries
+                if data.get("fingerprint") == compute_files_fingerprint(config):
+                    return entries
+                logger.info("Password files changed on disk since last scan; rescanning history.")
         except Exception as exc:
             logger.warning("Failed to read %s (%s); rescanning.", hfile, exc)
     entries = scan_password_history(config)
