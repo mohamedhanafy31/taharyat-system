@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}} - سيستم التحريات</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="letterhead">
+        <div class="lh-line lh-1">مديرية أمن السويس</div>
+        <div class="lh-line lh-2">إدارة قوات الأمن</div>
+        <div class="lh-line lh-3">قسم الأمن والتحريات</div>
+      </div>
+      <nav class="nav">
+        <a href="/" class="nav-link {{NAV_HOME}}">الرئيسية</a>
+        <div class="nav-group">كلمات السر</div>
+        <a href="/passwords/generate" class="nav-link {{NAV_PASSWORDS_GEN}}">توليد شهر</a>
+        <a href="/passwords" class="nav-link {{NAV_PASSWORDS}}">أرشيف الشهور</a>
+        <a href="/passwords/words" class="nav-link {{NAV_PASSWORDS_WORDS}}">قاموس الكلمات</a>
+        <a href="/passwords/words/all" class="nav-link {{NAV_PASSWORDS_ALL}}">كل الكلمات</a>
+        <div class="nav-group">الدفعات</div>
+        <a href="/batches/import" class="nav-link {{NAV_BATCHES_IMPORT}}">استيراد دفعة</a>
+        <a href="/batches" class="nav-link {{NAV_BATCHES}}">تصفح الدفعات</a>
+      </nav>
+      <div class="side-foot">نظام محلي — بدون إنترنت</div>
+    </aside>
+    <main class="main">
+      <div class="container">
+        {{FLASH}}
+        {{CONTENT}}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

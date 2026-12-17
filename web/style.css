@@ -1,0 +1,342 @@
+/* سيستم التحريات - واجهة محلية (Win7/Win10: كروم/فايرفوكس/ايدج) بدون موارد خارجية
+   الفكرة: ورقة رسمية - شريط جانبي بترويسة الخطابات + ختم نحاسي، ومحتوى على ورق رمادي بارد. */
+* { box-sizing: border-box; }
+
+html { font-size: 15px; }
+
+body {
+  margin: 0;
+  font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+  background: #e8ebef;
+  color: #1b2430;
+  direction: rtl;
+  line-height: 1.7;
+}
+
+a { color: #1d4a7a; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus { outline: 3px solid #d4a63a; outline-offset: 2px; }
+
+/* ---------- الهيكل ---------- */
+.shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 248px;
+  flex: 0 0 248px;
+  background: #14202f;
+  color: #dfe6ee;
+  display: flex;
+  flex-direction: column;
+  border-left: 4px solid #a77c1d;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.letterhead {
+  padding: 26px 22px 20px;
+  text-align: center;
+  border-bottom: 1px solid #2a3b50;
+  font-family: 'Sakkal Majalla', 'Traditional Arabic', 'Simplified Arabic', 'Noto Naskh Arabic', Tahoma, serif;
+}
+.lh-line { line-height: 1.35; }
+.lh-1 { font-size: 20px; color: #ffffff; font-weight: bold; }
+.lh-2 { font-size: 18px; color: #e8d9ae; margin-top: 4px; }
+.lh-3 { font-size: 16px; color: #9fb0c3; margin-top: 4px; }
+.letterhead:after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: #a77c1d;
+  margin: 16px auto 0;
+}
+
+.nav { padding: 14px 0; flex: 1; overflow-y: auto; }
+.nav-group {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #c9a24a;
+  padding: 16px 24px 4px;
+  font-weight: bold;
+}
+.nav-link {
+  display: block;
+  color: #dfe6ee;
+  padding: 9px 24px;
+  font-size: 14px;
+  position: relative;
+}
+.nav-link:hover { background: #1c2d42; text-decoration: none; color: #ffffff; }
+.nav-link.active {
+  background: #26405f;
+  color: #ffffff;
+  font-weight: bold;
+}
+.nav-link.active:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #d4a63a;
+  margin-left: 9px;
+  vertical-align: middle;
+}
+.side-foot { padding: 14px 24px; font-size: 12px; color: #7d8ea3; border-top: 1px solid #2a3b50; }
+
+.main { flex: 1; min-width: 0; }
+.container { max-width: 1080px; margin: 0 auto; padding: 30px 32px 50px; }
+
+/* ---------- عناوين ---------- */
+.page-title {
+  font-family: 'Sakkal Majalla', 'Traditional Arabic', 'Simplified Arabic', 'Noto Naskh Arabic', Tahoma, serif;
+  font-size: 32px;
+  line-height: 1.3;
+  font-weight: bold;
+  color: #14202f;
+  margin: 0 0 22px;
+  padding-bottom: 10px;
+  border-bottom: 3px double #a77c1d;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #cfd6de;
+  border-top: 3px solid #14202f;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+.card h2, .card h3 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  color: #14202f;
+}
+.card p { margin: 0 0 10px; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+}
+.grid-2 > .card { margin-bottom: 0; }
+
+/* ---------- تنبيهات ---------- */
+.flash {
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border: 1px solid transparent;
+  background: #ffffff;
+  font-size: 14px;
+}
+.flash ul { margin: 6px 0 0; padding-right: 20px; }
+.flash-success { border-color: #6fae8f; color: #1b4a36; background: #eaf5ef; }
+.flash-warning { border-color: #d9a441; color: #5f3a00; background: #fdf3da; }
+.flash-error   { border-color: #c9625c; color: #6e1b17; background: #fbeceb; }
+
+.banner {
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  background: #ffffff;
+  border: 2px solid #2d6a4f;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.banner strong { font-size: 16px; }
+.banner-ok      { border-color: #2d6a4f; background: #eaf5ef; }
+.banner-warning { border-color: #c98a1a; background: #fdf3da; }
+.banner-danger  { border-color: #a3302a; background: #fbeceb; }
+.banner > div:first-child:before {
+  display: inline-block;
+  padding: 0 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  background: #2d6a4f;
+}
+.banner-ok > div:first-child:before      { content: "آمن"; }
+.banner-warning > div:first-child:before { content: "تحذير"; background: #9a5f00; }
+.banner-danger > div:first-child:before  { content: "خطر"; background: #a3302a; }
+.banner > div:first-child strong:first-child { display: block; }
+
+.badge {
+  display: inline-block;
+  padding: 1px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  border: 1px solid transparent;
+}
+.badge-ok      { background: #e4f1ea; color: #1f4d39; border-color: #b9dcc9; }
+.badge-warn    { background: #fbefd2; color: #6d4300; border-color: #ecd5a2; }
+.badge-missing,
+.badge-danger  { background: #f7dcda; color: #7a1f1a; border-color: #e5bcb9; }
+
+/* ---------- أزرار ---------- */
+.btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid #14202f;
+  background: #14202f;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.btn:hover { background: #213550; text-decoration: none; color: #ffffff; }
+.btn-secondary { background: #ffffff; color: #14202f; border-color: #8a97a6; }
+.btn-secondary:hover { background: #eef1f5; color: #14202f; }
+.btn-danger { background: #a3302a; border-color: #a3302a; }
+.btn-danger:hover { background: #7f2420; }
+.btn-sm { padding: 3px 11px; font-size: 12px; }
+
+/* ---------- جداول ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+th, td { border: 1px solid #d5dbe2; padding: 8px 11px; text-align: right; vertical-align: top; }
+th {
+  background: #14202f;
+  color: #f1f4f8;
+  font-weight: bold;
+  font-size: 12.5px;
+  border-color: #14202f;
+}
+tbody tr:nth-child(even) td { background: #f5f7f9; }
+tbody tr:hover td { background: #fbf4df; }
+
+/* ---------- نماذج ---------- */
+.form-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-size: 13px; font-weight: bold; color: #35445a; }
+
+input[type="number"], input[type="text"], input[type="file"], textarea, select {
+  padding: 8px 11px;
+  border: 1px solid #8a97a6;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1b2430;
+}
+input:focus, textarea:focus, select:focus { border-color: #14202f; }
+textarea { width: 100%; min-height: 130px; line-height: 1.8; }
+
+.mono { font-family: Consolas, 'Courier New', monospace; direction: ltr; unicode-bidi: embed; }
+
+/* ---------- إحصائيات ---------- */
+.stats-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+.stat-box {
+  flex: 1 1 150px;
+  padding: 10px 16px 10px 12px;
+  background: #f5f7f9;
+  border: 1px solid #d5dbe2;
+}
+.stat-box .num { font-size: 26px; font-weight: bold; color: #14202f; line-height: 1.2; }
+.stat-box .lbl { font-size: 12px; color: #5b6b7e; margin-top: 2px; }
+
+/* ---------- شريط الشهور (صحة القاموس) ---------- */
+.month-strip { display: flex; margin: 4px 0 20px; border: 1px solid #14202f; }
+.month-cell {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 8px 2px 7px;
+  background: #e4f1ea;
+  color: #1f4d39;
+  border-left: 1px solid #ffffff;
+  min-width: 0;
+}
+.month-cell:last-child { border-left: 0; }
+.month-cell .m-name { font-size: 12px; font-weight: bold; white-space: nowrap; overflow: hidden; }
+.month-cell .m-years { font-size: 20px; font-weight: bold; line-height: 1.2; }
+.month-cell .m-unit { font-size: 10px; opacity: 0.85; }
+.month-cell.lvl-warning { background: #fbefd2; color: #6d4300; }
+.month-cell.lvl-danger  { background: #a3302a; color: #ffffff; }
+.strip-caption { font-size: 12px; color: #5b6b7e; margin: -14px 0 18px; }
+
+.footer { display: none; }
+
+/* ---------- شاشات صغيرة ---------- */
+@media (max-width: 860px) {
+  .shell { display: block; }
+  .sidebar { width: auto; height: auto; position: static; flex: none; border-left: 0; border-bottom: 4px solid #a77c1d; }
+  .nav { display: flex; flex-wrap: wrap; padding: 6px 10px; }
+  .nav-group { display: none; }
+  .nav-link { border-right: 0; margin: 0; padding: 7px 12px; }
+  .side-foot { display: none; }
+  .container { padding: 20px 14px 40px; }
+  .month-cell .m-name { font-size: 10px; }
+}
+
+@media print { .sidebar { display: none; } .container { padding: 0; } }
+
+/* ---------- إضافات: أدوات، ورقة الشهر، منطقة رفع الملف ---------- */
+.muted { color: #5b6b7e; font-size: 13px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: -6px 0 20px; }
+.btn-lg { padding: 11px 28px; font-size: 15px; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 18px; }
+
+.table-scroll { overflow-x: auto; }
+.sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 20px; }
+.sheet-grid > .card { margin-bottom: 0; min-width: 0; }
+.sheet h3 { border-bottom: 1px solid #d5dbe2; padding-bottom: 8px; }
+.sheet-table th, .sheet-table td { white-space: nowrap; padding: 6px 9px; }
+.sheet-table td:nth-child(odd) { color: #5b6b7e; font-size: 12px; }
+.sheet-table td:nth-child(even) { font-weight: bold; }
+
+.dropzone {
+  display: block;
+  position: relative;
+  text-align: center;
+  padding: 34px 20px;
+  border: 2px dashed #8a97a6;
+  background: #f5f7f9;
+  cursor: pointer;
+}
+.dropzone:hover { border-color: #14202f; background: #eef2f6; }
+.dropzone input[type="file"] { position: absolute; top: 0; right: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.dropzone:focus-within { outline: 3px solid #d4a63a; outline-offset: 2px; }
+.dz-title { display: block; font-size: 18px; font-weight: bold; color: #14202f; }
+.dz-hint { display: block; font-size: 13px; color: #5b6b7e; margin-top: 4px; }
+.dropzone.has-file { border-style: solid; border-color: #2d6a4f; background: #f1f8f4; }
+.dropzone.has-file .dz-title { color: #1f4d39; }
+
+/* ---------- لمسات أخيرة ---------- */
+::selection { background: #e8d9ae; color: #14202f; }
+td, th, .num, .m-years { font-variant-numeric: tabular-nums; }
+.card, .banner, .flash { word-wrap: break-word; overflow-wrap: break-word; }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+tbody tr:hover td { background: #f6eed6; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.mogama { margin-top: 18px; }
+.mogama:first-of-type { margin-top: 6px; }
+.mogama-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0 8px; border-bottom: 2px solid #14202f; }
+.mogama-head h3 { margin: 0; }
+.mogama table { margin-top: 0; }
+
+/* ---------- مستكشف الكلمات ---------- */
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; align-items: end; }
+.table-scroll.sticky-head { max-height: 70vh; border: 1px solid #d5dbe2; }
+.table-scroll.sticky-head table { margin-top: 0; border: 0; }
+.table-scroll.sticky-head thead th { position: sticky; top: 0; z-index: 2; box-shadow: inset 0 -1px 0 #c5cdd6; }
+.sort-link { color: #14202f; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.sort-link:hover { color: #a77c1d; text-decoration: none; }
+.mini-months { display: inline-grid; grid-template-columns: repeat(12, 18px); gap: 2px; direction: ltr; }
+.m-chip { display: inline-flex; align-items: center; justify-content: center; height: 18px; font-size: 10px; border: 1px solid #d5dbe2; background: #f5f7f9; color: #8a97a6; font-variant-numeric: tabular-nums; }
+.m-chip.used { background: #14202f; color: #ffffff; border-color: #a77c1d; font-weight: bold; }
+.pagination { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.page-link { display: inline-block; padding: 4px 10px; border: 1px solid #c5cdd6; background: #ffffff; color: #14202f; font-size: 13px; }
+.page-link.active { background: #14202f; color: #ffffff; border-color: #14202f; font-weight: bold; }
+
+/* مستكشف الكلمات: صفوف مضغوطة وشرائح شهور أخف */
+.table-scroll.sticky-head { overflow: auto; }
+.table-scroll.sticky-head td, .table-scroll.sticky-head th { white-space: nowrap; }
+.mini-months { grid-template-columns: repeat(12, 24px); gap: 1px; }
+.m-chip { height: 22px; font-size: 11px; border: 1px solid #e1e6ec; background: #f7f8fa; color: #b3bdc9; }
+.m-chip.used { background: #efe2bd; color: #14202f; border-color: #d4b86a; font-weight: bold; }
+th .sort-link { color: #f1f4f8; }
+th .sort-link:hover { color: #e8d9ae; }

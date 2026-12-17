@@ -1,0 +1,20 @@
+{
+  "data_dir": "./data",
+  "templates_dir": "./templates",
+  "state_dir": "./state",
+  "logs_dir": "./logs",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "auto_open_browser": true,
+  "sites": [
+    "الموقع 1",
+    "الموقع 2",
+    "الموقع 3",
+    "الموقع 4",
+    "الموقع 5",
+    "الموقع 6",
+    "الموقع 7",
+    "الموقع 8",
+    "الموقع 9"
+  ]
+}

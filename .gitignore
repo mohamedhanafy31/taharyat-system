@@ -1,0 +1,9 @@
+data/
+__pycache__/
+*.pyc
+logs/
+state/
+out_test/
+config.json
+templates/
+.claude/
